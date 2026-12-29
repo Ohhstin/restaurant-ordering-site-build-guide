@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Olmo pickup ordering</title>
+<meta name="claude:search" content="A one-page online ordering site for Olmo, a fictional Italian wood-fired kitchen. Browse six dishes as large top-down plates that slowly spin on a dark green background, hover a plate to see its ingredients labelled, add dishes to a cart, pick a pickup time and place a demo order. Restaurant website, menu, food ordering page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Order pickup from Olmo, a wood-fired Italian kitchen.">
+<meta name="theme-color" content="#0f1512">
+<link rel="preload" as="image" href="images/burrata.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#burrata" aria-label="Olmo, back to the first dish">Olmo</a>
+  <p class="hours">Pickup 5 to 11 PM, every day</p>
+  <button id="cartButton" class="cart-button" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Zm3 0V6.5a3 3 0 0 1 6 0V8"/></svg>
+    <span>Order</span>
+    <b id="cartCount">0</b>
+    <span id="cartTotal" class="num">$0.00</span>
+  </button>
+</header>
+
+<main id="main">
+  <section id="info" class="info fades" aria-live="polite">
+    <p id="course" class="course"></p>
+    <h1 id="name"></h1>
+    <p id="description" class="description"></p>
+    <div class="buy">
+      <span id="price" class="price"></span>
+      <button id="add" class="primary" type="button">Add to order</button>
+    </div>
+    <p class="hint"><span class="for-mouse">Hover the plate to see what’s on it. Scroll for the next dish.</span><span class="for-touch">Tap the plate to see what’s on it. Swipe for the next dish.</span></p>
+  </section>
+
+  <div class="stage">
+    <div id="shadow" class="shadow" aria-hidden="true"></div>
+    <div id="plates" class="plates" aria-hidden="true"></div>
+    <button id="plate" class="plate-hit" type="button" aria-pressed="false" aria-label="Show ingredients"></button>
+  </div>
+
+  <nav id="menu" class="menu fades" aria-label="All dishes"></nav>
+
+  <div class="arrows fades">
+    <button id="prev" type="button" aria-label="Previous dish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+    <span id="position" class="num"></span>
+    <button id="next" type="button" aria-label="Next dish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  </div>
+</main>
+
+<footer class="fades">Olmo is a fictional restaurant. This is a demo, so orders aren’t sent to a kitchen.</footer>
+
+<div id="callouts" class="callouts" aria-live="polite"><svg id="lines" aria-hidden="true"></svg><div id="labels"></div></div>
+
+<dialog id="cart" class="cart" aria-labelledby="cartTitle">
+  <form id="orderForm" novalidate>
+    <div class="cart-head">
+      <h2 id="cartTitle">Your order</h2>
+      <button id="closeCart" class="quiet" type="button">Close</button>
+    </div>
+    <ul id="items" class="items"></ul>
+    <div id="empty" class="empty">
+      <p>Nothing here yet.</p>
+      <button id="browse" class="secondary" type="button">Browse the menu</button>
+    </div>
+    <div id="checkout" class="checkout">
+      <fieldset>
+        <legend id="slotLegend">Pickup time</legend>
+        <div id="slots" class="slots"></div>
+      </fieldset>
+      <label for="customer">Name for the order</label>
+      <input id="customer" name="customer" type="text" autocomplete="given-name" maxlength="40" aria-describedby="nameError">
+      <p id="nameError" class="error" role="alert"></p>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="subtotal" class="num"></dd></div>
+        <div><dt>Tax</dt><dd id="tax" class="num"></dd></div>
+        <div class="grand"><dt>Total</dt><dd id="total" class="num"></dd></div>
+      </dl>
+      <button id="place" class="primary wide" type="submit">Place order</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm" class="confirm" aria-labelledby="thanks">
+  <div class="receipt">
+    <svg class="tick" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><path d="m23 37 9.5 9.5L50 27.500"/></svg>
+    <p id="orderNumber" class="order-number"></p>
+    <h2 id="thanks"></h2>
+    <p id="pickup" class="pickup"></p>
+    <ol id="tracker" class="tracker"><li>Received</li><li>Preparing</li><li>Ready</li></ol>
+    <ul id="receiptItems" class="receipt-items"></ul>
+    <button id="done" class="primary" type="button">Back to menu</button>
+    <p class="demo-note">Demo order. No kitchen has received it and nothing was charged.</p>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
